@@ -1,7 +1,7 @@
 {
   "name": "pda-learn",
-  "description": "Plugin for personal learning development",
-  "version": "2.0.0",
+  "description": "Learning and reading skills for Claude Code and Codex",
+  "version": "2.0.1",
   "author": {
     "name": "Phung Duc Anh",
     "email": "phungducanh2511@gmail.com",

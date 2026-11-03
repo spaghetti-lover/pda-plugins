@@ -5,14 +5,14 @@
     "email": "phungducanh2511@gmail.com"
   },
   "metadata": {
-    "description": "Personal Claude Code plugin by Phung Duc Anh with custom skills, commands, hooks, and agents"
+    "description": "Personal development plugins for Claude Code and Codex by Phung Duc Anh"
   },
   "plugins": [
     {
       "name": "pda-code",
       "source": "./pda-code-plugin",
-      "description": "Personal development workflows — skills, commands, hooks, and agents for Claude Code",
-      "version": "1.0.0",
+      "description": "Coding workflows for Claude Code and Codex: reviews, refactoring, documentation, and Git workflows",
+      "version": "1.9.0",
       "keywords": [
         "personal",
         "plugin",
@@ -24,8 +24,8 @@
     {
       "name": "pda-learn",
       "source": "./pda-learn-plugin",
-      "description": "Plugin for personal learning development",
-      "version": "2.0.0",
+      "description": "Learning and reading skills for Claude Code and Codex",
+      "version": "2.0.1",
       "keywords": [
         "personal",
         "plugin",
@@ -36,8 +36,8 @@
     {
       "name": "pda-teamwork",
       "source": "./pda-teamwork-plugin",
-      "description": "Plugin for teamwork and collaboration skills, commands, hooks, and agents in Claude Code",
-      "version": "2.0.0",
+      "description": "Teamwork and collaboration skills for Claude Code and Codex",
+      "version": "2.0.1",
       "keywords": [
         "personal",
         "plugin",
@@ -49,8 +49,8 @@
     {
       "name": "pda-social",
       "source": "./pda-social-plugin",
-      "description": "Plugin for social interaction skills, commands, hooks, and agents in Claude Code",
-      "version": "2.0.0",
+      "description": "Reserved for social interaction skills for Claude Code and Codex",
+      "version": "2.0.1",
       "keywords": [
         "personal",
         "plugin",
@@ -62,8 +62,8 @@
     {
       "name": "pda-health",
       "source": "./pda-health-plugin",
-      "description": "Plugin for personal health and wellness routines — skills, commands, hooks, and agents in Claude Code",
-      "version": "1.0.0",
+      "description": "Health and wellness routine skills for Claude Code and Codex",
+      "version": "1.0.2",
       "keywords": [
         "personal",
         "plugin",

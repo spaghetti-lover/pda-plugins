@@ -1,0 +1,23 @@
+{
+  "name": "pda-code",
+  "description": "Coding workflows for Claude Code and Codex: reviews, refactoring, documentation, and Git workflows",
+  "version": "1.9.0",
+  "author": {
+    "name": "Phung Duc Anh",
+    "email": "phungducanh2511@gmail.com",
+    "url": "https://github.com/spaghetti-lover"
+  },
+  "repository": "https://github.com/spaghetti-lover/pda-plugins",
+  "keywords": [
+    "personal",
+    "plugin",
+    "pda",
+    "code",
+    "writing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PDA Code",
+    "shortDescription": "Code review, refactoring, docs, and Git workflows"
+  }
+}

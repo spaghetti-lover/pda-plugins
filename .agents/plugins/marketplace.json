@@ -1,0 +1,68 @@
+{
+  "name": "pda-plugins",
+  "interface": {
+    "displayName": "PDA Plugins"
+  },
+  "plugins": [
+    {
+      "name": "pda-code",
+      "source": {
+        "source": "local",
+        "path": "./pda-code-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "pda-learn",
+      "source": {
+        "source": "local",
+        "path": "./pda-learn-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "pda-teamwork",
+      "source": {
+        "source": "local",
+        "path": "./pda-teamwork-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "pda-social",
+      "source": {
+        "source": "local",
+        "path": "./pda-social-plugin"
+      },
+      "policy": {
+        "installation": "NOT_AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "pda-health",
+      "source": {
+        "source": "local",
+        "path": "./pda-health-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

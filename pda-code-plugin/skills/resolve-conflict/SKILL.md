@@ -1,11 +1,17 @@
 ---
+name: resolve-conflict
 description: Rebase the current branch onto the latest main/master and resolve conflicts
-argument-hint: [base branch, if not main/master]
+disable-model-invocation: true
+argument-hint: "[base branch, if not main/master]"
 ---
+
+# Resolve conflicts
 
 Rebase the current branch onto the latest upstream base branch so its MR/PR can be merged.
 
-If `$ARGUMENTS` names a branch, use it as the base. Otherwise detect the base from
+Use the user's invocation text as the arguments. In Claude Code this is
+`$ARGUMENTS`; in Codex, use the text accompanying the skill invocation.
+If the arguments name a branch, use it as the base. Otherwise detect the base from
 `git remote show origin` (or `origin/HEAD`), which is usually `master` or `main`.
 
 ## Before rebasing

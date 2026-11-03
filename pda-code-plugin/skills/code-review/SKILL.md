@@ -65,16 +65,26 @@ If the diff is very large (> ~2000 lines), warn the user and ask whether to:
 - narrow to specific paths (`git diff <range> -- <paths>`), or
 - narrow to a specific commit range.
 
-### Step 3 — Fan out to the four reviewer subagents IN PARALLEL
+### Step 3 — Run the four specialist reviews
 
-**This step is non-negotiable: all four Agent calls MUST be issued in a single assistant message so they run concurrently.** Do not await one before launching the next.
+Use the dispatch method supported by the host:
 
-Launch (in one message, four parallel `Agent` tool calls):
+- **Claude Code:** launch four parallel `Agent` calls using the registered
+  `subagent_type` values below. Issue all four before waiting for results.
+- **Codex:** use its available agent tools to launch four reviewers before waiting.
+  Read each definition linked below and include its Markdown body in that reviewer's
+  instructions. The YAML tool lists and `model: sonnet` fields are Claude-specific;
+  use Codex's available model and tools, with the same read-only restrictions.
+- **Without agent tools:** read each definition and perform four separate review
+  passes yourself. Tell the user the review ran sequentially, then aggregate the
+  same four categories. Do not claim parallel reviewers ran.
 
-1. `subagent_type: pda-code:performance-reviewer` — performance analysis
-2. `subagent_type: pda-code:security-reviewer` — security vulnerabilities
-3. `subagent_type: pda-code:logic-reviewer` — bugs and logic errors
-4. `subagent_type: pda-code:architecture-reviewer` — design and code structure
+Resolve these paths relative to this skill's directory in the installed plugin:
+
+1. `pda-code:performance-reviewer` — [performance definition](../../agents/performance-reviewer.md)
+2. `pda-code:security-reviewer` — [security definition](../../agents/security-reviewer.md)
+3. `pda-code:logic-reviewer` — [logic definition](../../agents/logic-reviewer.md)
+4. `pda-code:architecture-reviewer` — [architecture definition](../../agents/architecture-reviewer.md)
 
 For each agent, the prompt MUST contain:
 
@@ -82,11 +92,14 @@ For each agent, the prompt MUST contain:
 - The full list of changed file paths.
 - The complete unified diff. If the diff is too large for a single prompt, chunk it by file and tell the agent that chunking occurred.
 - An explicit instruction: *"Return findings in the structured output format specified in your agent definition. Do not call any GitLab MCP tools. Do not post comments anywhere."*
-- A reminder that they can use `Read` / `Grep` / `Glob` on the working tree to gather additional context, but **not** write, edit, or run non-git shell commands.
+- A reminder to use the host's file-reading and search tools to gather additional
+  context. Shell access is limited to read-only Git inspection and, when native
+  file tools are unavailable, file-reading and search commands. Do not write, edit,
+  execute project code, or run Git commands that change the repository.
 
 ### Step 4 — Aggregate findings
 
-Once all four subagents return, consolidate:
+Once all four reviews finish, consolidate:
 
 1. **Parse each agent's structured output** into a list of findings.
 2. **Deduplicate**: if two agents flag the same `file:line` with overlapping concerns, merge them and keep the most severe severity.
@@ -159,6 +172,7 @@ Skip empty sections entirely. If no issues at all, output only the header, a one
 
 - **No GitLab / GitHub writes.** This skill never creates PR comments, issues, or reviews on any remote. If the user wants that, point them at `/review` instead.
 - **No code modifications.** The skill and its subagents are read-only. They may suggest fixes, but do not apply them. If the user then says "apply those fixes", handle that as a separate follow-up task outside this skill.
-- **Parallelism is mandatory.** If you call the four agents sequentially, you are using the skill wrong. All four calls go in one assistant message.
+- **Use parallel reviewers when agent tools are available.** Launch all four before
+  waiting; otherwise use the four-pass fallback in step 3.
 - **Context from the working tree is encouraged.** Subagents can `Read`/`Grep` the repo to verify assumptions (e.g. "is this function really only called from one place?") before reporting a finding — but must not over-invest in exploration beyond the diff.
 

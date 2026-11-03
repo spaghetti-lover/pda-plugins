@@ -1,6 +1,6 @@
 ---
 name: fast-reading-coach
-description: "Use this skill when the user wants to practice reading papers or technical books faster with deep comprehension. Triggers: user shares a passage/abstract/chapter and asks how to read it, asks Claude to quiz their reading approach, wants to check if their reading strategy is correct, or asks for a reading plan for a paper or book. Modes: (1) PLAN — user provides text, Claude gives a reading strategy using the frameworks below; (2) CHECK — user describes how they read something, Claude evaluates it; (3) DRILL — Claude quizzes the user on a passage they just read. Includes mental micro-strategies for cognitive organization during reading."
+description: "Use this skill when the user wants to practice reading papers or technical books faster with deep comprehension. Triggers: user shares a passage/abstract/chapter and asks how to read it, asks the assistant to quiz their reading approach, wants to check if their reading strategy is correct, or asks for a reading plan for a paper or book. Modes: (1) PLAN — user provides text, the assistant gives a reading strategy using the frameworks below; (2) CHECK — user describes how they read something, the assistant evaluates it; (3) DRILL — the assistant quizzes the user on a passage they just read. Includes mental micro-strategies for cognitive organization during reading."
 ---
 
 # Fast Reading Coach

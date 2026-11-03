@@ -68,8 +68,9 @@ so the user sees the reasoning at a glance.
 
 ### Step 3 — Confirm
 
-Use the AskUserQuestion tool for any folder that has a **real `.env`**, and whenever the
-deletion set is ambiguous. Let the user opt folders in/out. Never trash anything that
+Ask the user to confirm any folder that has a **real `.env`**, and whenever the
+deletion set is ambiguous. Use the host's question tool when available, or ask in chat
+and wait for a reply. Let the user opt folders in/out. Never trash anything that
 wasn't confirmed.
 
 ### Step 4 — Move to Trash (not delete)

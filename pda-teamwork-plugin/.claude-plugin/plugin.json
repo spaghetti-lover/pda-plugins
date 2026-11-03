@@ -1,7 +1,7 @@
 {
   "name": "pda-teamwork",
-  "description": "Plugin for teamwork and collaboration skills, commands, hooks, and agents in Claude Code",
-  "version": "2.0.0",
+  "description": "Teamwork and collaboration skills for Claude Code and Codex",
+  "version": "2.0.1",
   "author": {
     "name": "Phung Duc Anh",
     "email": "phungducanh2511@gmail.com",

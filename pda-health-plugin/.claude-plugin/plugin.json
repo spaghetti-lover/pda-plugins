@@ -1,7 +1,7 @@
 {
   "name": "pda-health",
-  "description": "Plugin for personal health and wellness routines — skills, commands, hooks, and agents in Claude Code",
-  "version": "1.0.1",
+  "description": "Health and wellness routine skills for Claude Code and Codex",
+  "version": "1.0.2",
   "author": {
     "name": "Phung Duc Anh",
     "email": "phungducanh2511@gmail.com",

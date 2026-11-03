@@ -1,7 +1,7 @@
 {
   "name": "pda-social",
-  "description": "Plugin for social interaction skills, commands, hooks, and agents in Claude Code",
-  "version": "2.0.0",
+  "description": "Reserved for social interaction skills for Claude Code and Codex",
+  "version": "2.0.1",
   "author": {
     "name": "Phung Duc Anh",
     "email": "phungducanh2511@gmail.com",

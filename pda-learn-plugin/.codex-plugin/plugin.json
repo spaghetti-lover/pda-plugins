@@ -1,0 +1,22 @@
+{
+  "name": "pda-learn",
+  "description": "Learning and reading skills for Claude Code and Codex",
+  "version": "2.0.1",
+  "author": {
+    "name": "Phung Duc Anh",
+    "email": "phungducanh2511@gmail.com",
+    "url": "https://github.com/spaghetti-lover"
+  },
+  "repository": "https://github.com/spaghetti-lover/pda-plugins",
+  "keywords": [
+    "personal",
+    "plugin",
+    "learn",
+    "pda"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PDA Learn",
+    "shortDescription": "Reading strategies and learning techniques"
+  }
+}

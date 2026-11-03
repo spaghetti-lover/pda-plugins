@@ -1,0 +1,22 @@
+{
+  "name": "pda-social",
+  "description": "Reserved for social interaction skills for Claude Code and Codex",
+  "version": "2.0.1",
+  "author": {
+    "name": "Phung Duc Anh",
+    "email": "phungducanh2511@gmail.com",
+    "url": "https://github.com/spaghetti-lover"
+  },
+  "repository": "https://github.com/spaghetti-lover/pda-plugins",
+  "keywords": [
+    "personal",
+    "plugin",
+    "pda",
+    "social",
+    "interaction"
+  ],
+  "interface": {
+    "displayName": "PDA Social",
+    "shortDescription": "Social skills placeholder"
+  }
+}
