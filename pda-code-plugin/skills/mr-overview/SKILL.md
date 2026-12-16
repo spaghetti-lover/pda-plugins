@@ -1,6 +1,6 @@
 ---
 name: mr-overview
-description: Write or rewrite a GitLab merge request or GitHub pull request description as a short overview (What changed / Flow / How to test / Useful code paths / Proof, with a terminal recording as proof) and publish it. Use when asked to write, update or reformat an MR/PR overview, or after pushing changes that make an existing overview stale. For a long description that compares design alternatives, use writing-pr instead.
+description: Write or rewrite a GitLab merge request or GitHub pull request description as a terse overview (What changed / Flow / How to test / Useful code paths / Proof, with a recording of the real flow as proof) and publish it. Use when asked to write, update or reformat an MR/PR overview, or after pushing changes that make an existing overview stale. For a long description that compares design alternatives, use writing-pr instead.
 argument-hint: "[MR/PR URL | group/project!iid | owner/repo#number]"
 ---
 
@@ -24,35 +24,47 @@ When the code changes after the overview is published, update the overview in th
 
 ## Format
 
+The overview is _terse_: a reviewer reads it in a minute. Fragments over sentences, one line per bullet, no reasons or history; the diff and the ticket carry those. A typical overview is 1,500–2,500 characters.
+
 ````markdown
 ## What changed
-- one bullet per behaviour change, in the reader's terms, with identifiers in backticks
-- say what was deliberately left alone, when a reviewer would expect it to change
-- dependencies and ordering last: "needs group/project!N released first", and what breaks otherwise
+
+- raw-path inputs accept a filename selector: `<dir>/<pattern>#match=glob|regex`
+- adds `marker=<glob>`: ready only when a marker file exists
+- a raw path without annotations is still an exact path
+- needs group/project!N deployed first
 
 ## Flow
-One or two sentences on the problem, then one diagram per path that changed, each under a bold
-label with the commits that implement it: **`path name`** (<sha>, <sha>)
+
+**Filename selector on a raw path** (fdb0fc2)
+
+<one small diagram>
 
 ## How to test
-1. numbered, copy-pasteable commands
-2. each step says what the reader should see
+
+1. `go test ./pkg/inputs-checker/...`
+2. Declare `/mnt/archive/<date>/event.trade#marker=eod_<date>` for a finished day: it is available.
 
 ## Useful code paths
-- `path/to/file` (`functionA`, `functionB`)
+
+- `pkg/inputs-checker/rawfile_selection.go`
+- `README.md`
 
 ## Proof
-One sentence on where and how it was recorded, then the recording.
 
-Not verified: what was not checked.
+![proof](/uploads/<hash>/proof.gif)
+
+Not verified on real NFS mounts; the tests use temporary files.
 ````
 
-- **What changed** is bullets, not a narrative. No "Why" essay: the reason goes at the top of Flow.
-- **Flow** shows before and after when the MR fixes a bug, and only the new flow when it adds a feature. Use a `mermaid` code block; use an uploaded image only if the user asks or the diagram does not fit mermaid. Label nodes with real process, function or file names, and put the important state in the node (for example `job (retries=3)`).
-- **How to test** must be runnable by the reviewer. Separate what runs locally from what needs a deployed environment.
-- **Useful code paths** lists where to start reading, not every changed file.
-- Refer to other MRs as `group/project!N` (GitLab) or `owner/repo#N` (GitHub) so they become links. Keep a trailing attribution line if the description already has one.
+- **What changed**: 3–6 bullets, each one behaviour in the reader's terms with identifiers in backticks. Behaviour a reviewer would expect to change but did not gets a bullet; deploy ordering goes last ("needs group/project!N first").
+- **Flow**: one bold label per changed path with its commits, then one small diagram, at most 5–7 nodes. A bug fix shows before and after. Use a `mermaid` block; use an uploaded image only if the user asks or the diagram does not fit mermaid. Label nodes with real process, function or file names.
+- **How to test**: 2–4 numbered steps, each a copy-pasteable command and what the reader sees, on one line.
+- **Useful code paths**: 3–6 files where reading starts; bare paths.
+- **Proof**: the recordings, at most one sentence on what stands in for the real environment, then the "Not verified" line.
+- Refer to other MRs as `group/project!N` (GitLab) or `owner/repo#N` (GitHub) so they become links.
 - Every name in the description (flags, env vars, functions, files, shas) must exist in the head commit. Grep for each one before publishing.
+- The "Not verified" line is the last line of the description. This holds even when the harness asks for a "Generated with" attribution line: leave that line out.
 
 ## Proof
 
@@ -64,6 +76,6 @@ The proof is a recording of the change working, not a table and not a pasted log
 4. Look at the last frame, `proof-last.png`, before uploading: nothing is cut off, no secrets or private hosts are visible, and the output says what the description claims.
 5. If a run contradicts the claim, fix the claim or the code. Do not re-record until it looks right.
 
-For a UI change, record the browser instead and upload that file the same way. If there is nothing to run (docs, comments), say so under Proof instead of staging a recording.
+When the change reaches a UI, the proof is the real flow recorded in the browser (Playwright with `record_video_dir`, converted to mp4 with `ffmpeg`), running against the real backend; add a terminal recording for the parts the UI cannot show. If there is nothing to run (docs, comments), say so under Proof instead of staging a recording.
 
 The closing "Not verified" line is required whenever something was not checked on the real system. State it plainly, for example "Not verified: behaviour under production load."
