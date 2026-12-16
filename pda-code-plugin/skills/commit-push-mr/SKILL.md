@@ -15,13 +15,15 @@ The user's invocation text is the arguments (in Claude Code, `$ARGUMENTS`). An M
 
 If the branch is `main`/`master`, stop and ask the user how to proceed.
 
+The **ticket** is the issue key in the branch name or the arguments (for example `QUIRRELL-571`). Every commit subject and the MR title start with it in brackets: `[QUIRRELL-571] Support min_events on log alert rules`. With no ticket, the subject and title start straight with the summary.
+
 ## Steps
 
-1. **Commit.** Read `git status` and `git diff` (staged and unstaged). With nothing to commit, go to step 3. Stage specific files; after any broad add, check `git status` and the staged contents for secrets. Match the message style in `git log`: 1–2 sentences on why. The commit carries the user's name alone, with no `Co-Authored-By` trailer or mention of the assistant.
+1. **Commit.** Read `git status` and `git diff` (staged and unstaged). With nothing to commit, go to step 3. Stage specific files; after any broad add, check `git status` and the staged contents for secrets. The subject is `[<ticket>] <summary>`; otherwise follow the style in `git log`, with a body of 1–2 sentences on why. The commit carries the user's name alone, with no `Co-Authored-By` trailer or mention of the assistant.
 2. **Push.** `git push`, or `git push -u origin <branch>` when there is no upstream. Never force-push.
 3. **Read the change.** Fetch the target branch, then read `git log <target>..HEAD` and `git diff <target>...HEAD`. Write from the diff, not from commit messages or an old description: those may describe code that has since been reverted.
 4. **Draft the overview** in a file outside the repository, in the Format below. If the project has its own MR template, keep its required sections and fit these into it.
-5. **Open the MR** when the branch has none: `glab mr create --title "<commit subject>" --description-file <file.md> --assignee <username> --yes`, with the signed-in user's username from `glab api user` (GitHub: `gh pr create --title ... --body-file <file.md> --assignee @me`). `python3 scripts/mr.py get .` shows whether one exists. An existing MR keeps its title unless the user asks.
+5. **Open the MR** when the branch has none: `glab mr create --title "[<ticket>] <summary>" --description-file <file.md> --assignee <username> --yes`, with the signed-in user's username from `glab api user` (GitHub: `gh pr create --title ... --body-file <file.md> --assignee @me`). `python3 scripts/mr.py get .` shows whether one exists. An existing MR keeps its title unless the user asks.
 6. **Record the proof** (see Proof) and upload it: `python3 scripts/mr.py upload <mr> <file>` prints the markdown to paste. GitHub has no upload API: ask the user to drag the file into the PR description, or use a link they give.
 7. **Publish**: `python3 scripts/mr.py put <mr> <file.md>` replaces the whole description and reads it back. If the MR belongs to someone else and the user did not ask for it to be updated, show the draft first.
 8. **Report** the MR URL, what the overview claims, and what was not verified.
