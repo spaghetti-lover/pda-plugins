@@ -72,3 +72,4 @@ If the arguments name a branch, use it as the base. Otherwise detect the base fr
     backup branch name.
 
 Never run `git rebase --skip` — it silently drops a commit. Never `git add -A` during a rebase.
+Never add a `Co-Authored-By` trailer or any other mention of the assistant to a commit message.

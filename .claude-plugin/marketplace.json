@@ -12,7 +12,7 @@
       "name": "pda-code",
       "source": "./pda-code-plugin",
       "description": "Coding workflows for Claude Code and Codex: commit-push-MR, conflict resolution, coding guidelines, and docs",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "keywords": [
         "personal",
         "plugin",
@@ -25,7 +25,7 @@
       "name": "pda-learn",
       "source": "./pda-learn-plugin",
       "description": "Learning and reading skills for Claude Code and Codex",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "keywords": [
         "personal",
         "plugin",
@@ -37,7 +37,7 @@
       "name": "pda-teamwork",
       "source": "./pda-teamwork-plugin",
       "description": "Teamwork and collaboration skills for Claude Code and Codex",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "keywords": [
         "personal",
         "plugin",
@@ -50,7 +50,7 @@
       "name": "pda-social",
       "source": "./pda-social-plugin",
       "description": "Reserved for social interaction skills for Claude Code and Codex",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "keywords": [
         "personal",
         "plugin",
