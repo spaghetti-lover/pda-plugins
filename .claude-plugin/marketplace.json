@@ -12,7 +12,7 @@
       "name": "pda-code",
       "source": "./pda-code-plugin",
       "description": "Coding workflows for Claude Code and Codex: reviews, refactoring, documentation, and Git workflows",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "keywords": [
         "personal",
         "plugin",

@@ -54,7 +54,7 @@ for marketplace discovery and installation details.
 
 | Plugin | Skills |
 | --- | --- |
-| `pda-code` | `clean-code`, `clean-projects`, `code-review`, `coding-guidelines`, `commit-push-mr`, `explain-code`, `refactor-code`, `resolve-conflict`, `technical-writing`, `write-a-skill`, `writing-pr` |
+| `pda-code` | `clean-code`, `clean-projects`, `code-review`, `coding-guidelines`, `commit-push-mr`, `explain-code`, `mr-overview`, `refactor-code`, `resolve-conflict`, `technical-writing`, `write-a-skill`, `writing-pr` |
 | `pda-learn` | `fast-reading-coach`, `learning-misconceptions` |
 | `pda-teamwork` | `counter-argument`, `feedback-session` (folder: `feedback`) |
 | `pda-health` | `hair-care`, `skin-care` |
@@ -64,6 +64,11 @@ for marketplace discovery and installation details.
 request. It requires Git and an authenticated `glab` CLI. `resolve-conflict` rebases
 onto the upstream base, resolves conflicts, runs project checks, and pushes with
 `--force-with-lease`. Invoke these workflows explicitly when you want those actions.
+
+`mr-overview` writes a short MR or PR description with a terminal recording as proof
+and publishes it. It requires an authenticated `glab` (any GitLab host) or `gh`, and
+`uv` or Pillow for the recording. GitHub has no upload API, so there you attach the
+recording by hand.
 
 ## Host compatibility
 
