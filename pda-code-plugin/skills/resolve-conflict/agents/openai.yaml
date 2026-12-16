@@ -1,5 +1,5 @@
 interface:
   display_name: "Resolve conflicts"
-  short_description: "Rebase a branch, resolve conflicts, verify, and push"
+  short_description: "Update main/master and rebase the branch onto it, resolving conflicts"
 policy:
   allow_implicit_invocation: false

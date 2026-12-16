@@ -1,5 +1,0 @@
-interface:
-  display_name: "Clean projects"
-  short_description: "Move unused project folders to Trash after review"
-policy:
-  allow_implicit_invocation: false

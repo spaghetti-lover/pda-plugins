@@ -16,7 +16,7 @@ Run these commands inside Claude Code:
 ```
 
 Start a new session after installation. Invoke a skill with its plugin namespace,
-for example `/pda-code:code-review` or `/pda-code:commit-push-mr overview`.
+for example `/pda-code:commit-push-mr` or `/pda-code:resolve-conflict`.
 
 ## Install in Codex
 
@@ -32,8 +32,8 @@ codex plugin add pda-health@pda-plugins
 ```
 
 Start a new session after installation. Select a skill from Codex's skills picker,
-or mention its name with `$`, for example `$pda-code:code-review` or
-`$pda-code:commit-push-mr overview`. You can also ask for a workflow by name in your prompt.
+or mention its name with `$`, for example `$pda-code:commit-push-mr` or
+`$pda-code:resolve-conflict`. You can also ask for a workflow by name in your prompt.
 
 To test a local checkout, run `codex plugin marketplace add /absolute/path/to/pda-plugins`
 instead of adding the GitHub source, then install the plugins with the same
@@ -54,21 +54,20 @@ for marketplace discovery and installation details.
 
 | Plugin | Skills |
 | --- | --- |
-| `pda-code` | `clean-code`, `clean-projects`, `code-review`, `coding-guidelines`, `commit-push-mr`, `explain-code`, `mr-overview`, `refactor-code`, `resolve-conflict`, `technical-writing`, `write-a-skill`, `writing-pr` |
+| `pda-code` | `coding-guidelines`, `commit-push-mr`, `resolve-conflict`, `technical-writing` |
 | `pda-learn` | `fast-reading-coach`, `learning-misconceptions` |
 | `pda-teamwork` | `counter-argument`, `feedback-session` (folder: `feedback`) |
 | `pda-health` | `hair-care`, `skin-care` |
 | `pda-social` | Reserved for future social interaction skills. No workflows yet; unavailable for installation in the Codex catalog. |
 
-`commit-push-mr` commits changes, pushes the branch, and opens a GitLab merge
-request. It requires Git and an authenticated `glab` CLI. `resolve-conflict` rebases
-onto the upstream base, resolves conflicts, runs project checks, and pushes with
-`--force-with-lease`. Invoke these workflows explicitly when you want those actions.
+`commit-push-mr` commits changes, pushes the branch, and opens or updates its MR/PR
+with a terse overview whose proof is a recording of the real flow. It requires Git, an
+authenticated `glab` (any GitLab host) or `gh`, and `uv` or Pillow for the recording.
+GitHub has no upload API, so there you attach the recording by hand.
 
-`mr-overview` writes a terse MR or PR description with a recording of the real flow as proof
-and publishes it. It requires an authenticated `glab` (any GitLab host) or `gh`, and
-`uv` or Pillow for the recording. GitHub has no upload API, so there you attach the
-recording by hand.
+`resolve-conflict` fast-forwards the local main/master to origin, rebases the current
+branch onto it, resolves conflicts, runs project checks, and pushes with
+`--force-with-lease`. Invoke these workflows explicitly when you want those actions.
 
 ## Host compatibility
 
@@ -76,12 +75,6 @@ Skills live in `skills/<name>/SKILL.md` and work in both hosts.
 The Git workflows previously stored in Claude's `commands/` directory are now
 skills, preserving `/pda-code:commit-push-mr` and `/pda-code:resolve-conflict` in
 Claude Code while making them available in Codex.
-
-Code review uses Claude's registered reviewer agents or Codex's available agent
-tools. Codex receives the same reviewer instructions from `agents/*.md`; it does
-not need to register Claude agent types or use Claude model names. When agent
-tools are unavailable, the skill runs four separate review passes and reports
-that fallback.
 
 Skills marked `disable-model-invocation: true` in Claude also include a Codex
 `agents/openai.yaml` policy with `allow_implicit_invocation: false`, so both hosts
@@ -103,7 +96,6 @@ editor and language tooling.
   .codex-plugin/plugin.json       # Codex manifest; skills resolves from plugin root
   skills/<skill>/SKILL.md         # Shared workflows
   skills/<skill>/agents/openai.yaml # Codex invocation policy, where needed
-  agents/*.md                    # Reviewer instructions (pda-code)
 ```
 
 Keep each plugin's name, version, description, author, repository, and keywords in

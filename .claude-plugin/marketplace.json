@@ -11,8 +11,8 @@
     {
       "name": "pda-code",
       "source": "./pda-code-plugin",
-      "description": "Coding workflows for Claude Code and Codex: reviews, refactoring, documentation, and Git workflows",
-      "version": "1.11.0",
+      "description": "Coding workflows for Claude Code and Codex: commit-push-MR, conflict resolution, coding guidelines, and docs",
+      "version": "2.0.0",
       "keywords": [
         "personal",
         "plugin",

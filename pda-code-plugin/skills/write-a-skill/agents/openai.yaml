@@ -1,5 +1,0 @@
-interface:
-  display_name: "Write a skill"
-  short_description: "Create reusable agent skills and resources"
-policy:
-  allow_implicit_invocation: false

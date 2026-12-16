@@ -1,5 +1,0 @@
-interface:
-  display_name: "Refactor code"
-  short_description: "Restructure code while preserving its behavior"
-policy:
-  allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 interface:
   display_name: "Commit, push, and open an MR"
-  short_description: "Commit changes, push the branch, and open a GitLab MR"
+  short_description: "Commit, push, and open an MR with a terse overview and proof"
 policy:
   allow_implicit_invocation: false
