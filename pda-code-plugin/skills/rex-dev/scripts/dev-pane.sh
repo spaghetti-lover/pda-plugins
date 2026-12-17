@@ -50,7 +50,7 @@ if [[ -n "$dev_layer" ]]; then
 	block="$(jq -r '.block_ids[0]' <<<"$created")"
 else
 	created="$(rex api call session.new_layer "$(jq -nc --arg s "$session" --arg w "$window" --argjson p "$pane" \
-		'{session_id: $s, window_id: $w, focus: false, bounds: [0.15, 0.12, 0.83, 0.85], layout: $p}')")"
+		'{session_id: $s, window_id: $w, focus: false, bounds: [0.03, 0.03, 0.94, 0.94], layout: $p}')")"
 	block="$(jq -r '.block_ids[0]' <<<"$created")"
 	rex api call session.set_layer_state "$(jq -nc --arg s "$session" --arg l "$(jq -r .layer_id <<<"$created")" \
 		'{session_id: $s, layer_id: $l, state: "minimized"}')" >/dev/null

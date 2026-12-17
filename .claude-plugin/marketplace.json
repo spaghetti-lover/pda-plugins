@@ -12,7 +12,7 @@
       "name": "pda-code",
       "source": "./pda-code-plugin",
       "description": "Coding workflows for Claude Code and Codex: commit-push-MR, conflict resolution, coding guidelines, and docs",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "keywords": [
         "personal",
         "plugin",
