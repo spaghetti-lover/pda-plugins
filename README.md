@@ -54,7 +54,7 @@ for marketplace discovery and installation details.
 
 | Plugin | Skills |
 | --- | --- |
-| `pda-code` | `coding-guidelines`, `commit-push-mr`, `resolve-conflict`, `technical-writing` |
+| `pda-code` | `coding-guidelines`, `commit-push-mr`, `resolve-conflict`, `rex-dev`, `technical-writing` |
 | `pda-learn` | `fast-reading-coach`, `learning-misconceptions` |
 | `pda-teamwork` | `counter-argument`, `feedback-session` (folder: `feedback`) |
 | `pda-health` | `hair-care`, `skin-care` |
@@ -68,6 +68,10 @@ GitHub has no upload API, so there you attach the recording by hand.
 `resolve-conflict` fast-forwards the local main/master to origin, rebases the current
 branch onto it, resolves conflicts, runs project checks, and pushes with
 `--force-with-lease`. Invoke these workflows explicitly when you want those actions.
+
+`rex-dev` runs dev servers and watchers in a minimized floating pane labelled
+`dev:<role>` in the Rex tab the agent works in, instead of a background shell. It
+requires Rex, `jq`, and a Rex key binding that toggles those panes.
 
 ## Host compatibility
 
