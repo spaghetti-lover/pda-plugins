@@ -35,17 +35,26 @@ if [[ -n "$block" ]]; then
 fi
 
 # A shell that the command is typed into, so the user's PATH and aliases apply and the
-# shell stays after ctrl+c for a restart. Each new pane sits a little higher than the last.
-count="$(window_layers | jq '[.[] | select(any(.blocks[]?; .label | startswith("dev:")))] | length')"
-y="$(jq -n --argjson n "$count" '[0.12 - 0.03 * $n, 0.02] | max')"
-created="$(rex api call session.new_layer "$(jq -nc \
-	--arg s "$session" --arg w "$window" --arg l "$label" --arg d "$PWD" --argjson y "$y" '{
-	session_id: $s, window_id: $w, focus: false, bounds: [0.15, $y, 0.83, 0.85],
-	layout: {block: {flavor: "com.superlogical.terminal.shell", label: $l, options: {cwd: $d}}}}')")"
-layer="$(jq -r .layer_id <<<"$created")"
-block="$(jq -r '.block_ids[0]' <<<"$created")"
-rex api call session.set_layer_state "$(jq -nc --arg s "$session" --arg l "$layer" \
-	'{session_id: $s, layer_id: $l, state: "minimized"}')" >/dev/null
+# shell stays after ctrl+c for a restart. All dev panes share one floating layer,
+# stacked in rows of equal height, so one toggle shows every log.
+pane="$(jq -nc --arg l "$label" --arg d "$PWD" \
+	'{block: {flavor: "com.superlogical.terminal.shell", label: $l, options: {cwd: $d}}}')"
+dev_layer="$(window_layers | jq -c 'first(.[] | select(.kind != "tiled" and any(.blocks[]?; .label | startswith("dev:")))) // empty')"
+if [[ -n "$dev_layer" ]]; then
+	# Split below the whole stack, giving the new row 1/(n+1) of the height.
+	anchor="$(jq -r '.layout.split.split_id // .layout.block_id' <<<"$dev_layer")"
+	rows="$(jq '[.blocks[]?] | length' <<<"$dev_layer")"
+	created="$(rex api call session.new_split "$(jq -nc --arg s "$session" --arg a "$anchor" \
+		--argjson r "$(jq -n --argjson n "$rows" '$n / ($n + 1)')" --argjson p "$pane" \
+		'{session_id: $s, anchor_id: $a, direction: "vertical", side: "after", ratio: $r, focus: false, layout: $p}')")"
+	block="$(jq -r '.block_ids[0]' <<<"$created")"
+else
+	created="$(rex api call session.new_layer "$(jq -nc --arg s "$session" --arg w "$window" --argjson p "$pane" \
+		'{session_id: $s, window_id: $w, focus: false, bounds: [0.15, 0.12, 0.83, 0.85], layout: $p}')")"
+	block="$(jq -r '.block_ids[0]' <<<"$created")"
+	rex api call session.set_layer_state "$(jq -nc --arg s "$session" --arg l "$(jq -r .layer_id <<<"$created")" \
+		'{session_id: $s, layer_id: $l, state: "minimized"}')" >/dev/null
+fi
 
 # Typed before the shell has started, the command is echoed above the login banner.
 # The shell reports its folder (OSC 7) as it draws its first prompt, so wait for that,

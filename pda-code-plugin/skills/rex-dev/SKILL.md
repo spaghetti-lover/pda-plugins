@@ -5,7 +5,7 @@ description: Start, check or stop a long-running process (dev server, bundler li
 
 # Dev servers in Rex
 
-Long-running processes go in a floating pane labelled `dev:<role>` (`web`, `api`, `metro`...) in the Rex tab Claude runs in, never in a background Bash command. The pane starts minimized; the user toggles it over the tab.
+Long-running processes go in a floating pane labelled `dev:<role>` (`web`, `api`, `metro`...) in the Rex tab Claude runs in, never in a background Bash command. The pane starts minimized; the user toggles it over the tab. Each process gets its own role; several share one floating layer as rows of equal height.
 
 1. **Command.** A "Dev servers" section in the project's CLAUDE.md or AGENTS.md wins. Otherwise use the `dev` script, then `start`, from `package.json`, with the package manager its lockfile points to (only npm needs `--` before script args). Expo is `npx expo start`, bare React Native is `npx react-native start`.
 2. **Port.** Expo and React Native use 8081; everything else the tool's default or the project's configured port. Check it with `lsof -nP -iTCP:<port> -sTCP:LISTEN`. If something else holds it, say who (`lsof -a -p <pid> -d cwd`) and use the next free port; ask before stopping anything.
