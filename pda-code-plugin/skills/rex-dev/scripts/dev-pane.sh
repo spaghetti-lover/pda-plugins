@@ -37,10 +37,10 @@ fi
 # A shell that types the command, so the user's PATH and aliases apply and the shell
 # stays after ctrl+c for a restart. Each new pane sits a little higher than the last.
 count="$(window_layers | jq '[.[] | select(any(.blocks[]?; .label | startswith("dev:")))] | length')"
-y="$(jq -n --argjson n "$count" '[0.38 - 0.04 * $n, 0.02] | max')"
+y="$(jq -n --argjson n "$count" '[0.12 - 0.03 * $n, 0.02] | max')"
 created="$(rex api call session.new_layer "$(jq -nc \
 	--arg s "$session" --arg w "$window" --arg l "$label" --arg d "$PWD" --arg c "$*" --argjson y "$y" '{
-	session_id: $s, window_id: $w, focus: false, bounds: [0.38, $y, 0.6, 0.6],
+	session_id: $s, window_id: $w, focus: false, bounds: [0.15, $y, 0.83, 0.85],
 	layout: {block: {flavor: "com.superlogical.terminal.shell", label: $l,
 		options: {cwd: $d, initial_input: ($c + "\n")}}}}')")"
 layer="$(jq -r .layer_id <<<"$created")"

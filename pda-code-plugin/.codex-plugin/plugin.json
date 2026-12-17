@@ -1,7 +1,7 @@
 {
   "name": "pda-code",
   "description": "Coding workflows for Claude Code and Codex: commit-push-MR, conflict resolution, coding guidelines, and docs",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": {
     "name": "Phung Duc Anh",
     "email": "phungducanh2511@gmail.com",
