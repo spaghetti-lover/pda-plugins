@@ -34,17 +34,26 @@ if [[ -n "$block" ]]; then
 	exit 0
 fi
 
-# A shell that types the command, so the user's PATH and aliases apply and the shell
-# stays after ctrl+c for a restart. Each new pane sits a little higher than the last.
+# A shell that the command is typed into, so the user's PATH and aliases apply and the
+# shell stays after ctrl+c for a restart. Each new pane sits a little higher than the last.
 count="$(window_layers | jq '[.[] | select(any(.blocks[]?; .label | startswith("dev:")))] | length')"
 y="$(jq -n --argjson n "$count" '[0.12 - 0.03 * $n, 0.02] | max')"
 created="$(rex api call session.new_layer "$(jq -nc \
-	--arg s "$session" --arg w "$window" --arg l "$label" --arg d "$PWD" --arg c "$*" --argjson y "$y" '{
+	--arg s "$session" --arg w "$window" --arg l "$label" --arg d "$PWD" --argjson y "$y" '{
 	session_id: $s, window_id: $w, focus: false, bounds: [0.15, $y, 0.83, 0.85],
-	layout: {block: {flavor: "com.superlogical.terminal.shell", label: $l,
-		options: {cwd: $d, initial_input: ($c + "\n")}}}}')")"
+	layout: {block: {flavor: "com.superlogical.terminal.shell", label: $l, options: {cwd: $d}}}}')")"
 layer="$(jq -r .layer_id <<<"$created")"
 block="$(jq -r '.block_ids[0]' <<<"$created")"
 rex api call session.set_layer_state "$(jq -nc --arg s "$session" --arg l "$layer" \
 	'{session_id: $s, layer_id: $l, state: "minimized"}')" >/dev/null
+
+# Typed before the shell has started, the command is echoed above the login banner.
+# The shell reports its folder (OSC 7) as it draws its first prompt, so wait for that,
+# up to 10s for a shell that never reports it.
+for _ in $(seq 50); do
+	rex block call -b "$block" pwd 2>/dev/null | jq -e '.pwd != null' >/dev/null && break
+	sleep 0.2
+done
+rex send -b "$block" "$*"
+rex send-key -b "$block" enter
 echo "started $block"
